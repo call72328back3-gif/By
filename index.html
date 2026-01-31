@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>System Scan Demo</title>
+
+<style>
+body{
+  margin:0;
+  background:black;
+  font-family: monospace;
+  color:#00ff88;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+}
+
+.box{
+  width:90%;
+  max-width:520px;
+  border:2px solid #00ff88;
+  padding:20px;
+  box-shadow:0 0 20px #00ff88;
+}
+
+h1{
+  color:red;
+  text-align:center;
+  margin-bottom:10px;
+}
+
+.warn{
+  color:red;
+  text-align:center;
+  font-size:18px;
+  animation: blink 1s infinite;
+  margin-bottom:10px;
+}
+
+.line{
+  font-size:18px;
+  margin:6px 0;
+}
+
+.moin{
+  color:red;
+  font-weight:bold;
+  animation: blink 0.7s infinite;
+}
+
+.ok{
+  color:#00bfff;
+  font-size:20px;
+}
+
+.bar{
+  width:100%;
+  height:18px;
+  border:1px solid #00ff88;
+  margin:15px 0;
+}
+
+.fill{
+  height:100%;
+  width:0%;
+  background:#00ff88;
+  transition:width 0.3s linear;
+}
+
+@keyframes blink{
+  50%{opacity:0}
+}
+</style>
+</head>
+
+<body>
+  <div class="box">
+    <h1>⚠ SYSTEM SECURITY SCAN</h1>
+    <div class="warn">WARNING: Suspicious activity detected</div>
+
+    <div class="line">Initializing scan...</div>
+    <div class="line">Location detected : Jessore</div>
+    <div class="line">Device signal tracing...</div>
+    <div class="line">Area : Jessore Sadar</div>
+    <div class="line">Victim : <b>Rohit</b></div>
+    <div class="line">------------------------------</div>
+
+    <div class="line">Scanning WhatsApp data (simulation)...</div>
+    <div class="line">Processed by <span class="moin">Moin</span></div>
+
+    <div class="line">Scanning Facebook data (simulation)...</div>
+    <div class="line">Processed by <span class="moin">Moin</span></div>
+
+    <div class="line">Scanning TikTok data (simulation)...</div>
+    <div class="line">Processed by <span class="moin">Moin</span></div>
+
+    <div class="line">Scanning Bkash / Nagad (simulation)...</div>
+    <div class="line">Processed by <span class="moin">Moin</span></div>
+
+    <div class="bar">
+      <div class="fill" id="p"></div>
+    </div>
+
+    <div class="line ok" id="status">Status : Running...</div>
+    <div class="line">হাতি সাহেবের ভাই 😂🤣</div>
+  </div>
+
+<script>
+let percent = 0;
+const bar = document.getElementById("p");
+const status = document.getElementById("status");
+
+/* total time ~50–55 sec */
+const timer = setInterval(()=>{
+  percent++;
+  bar.style.width = percent + "%";
+  status.textContent = "Status : Processing " + percent + "%";
+
+  if(percent >= 100){
+    clearInterval(timer);
+    status.textContent = "Status : Scan Complete ✔";
+  }
+}, 520);
+</script>
+
+</body>
+</html>
